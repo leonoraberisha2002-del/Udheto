@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qendra Ime</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --teal: #0f766e;
+      --blue: #0284c7;
+      --danger: #e11d48;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      background: #0f172a;
+      padding: 10px 12px;
+    }
+    .top-nav button {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .top-nav button.active {
+      background: #14b8a6;
+      color: #042f2e;
+    }
+    .module { display: none; }
+    .module.active { display: block; }
+
+    .hero-green {
+      background: linear-gradient(135deg, #0d9488, #0284c7);
+      color: #ffffff;
+      padding: 18px 16px;
+    }
+    .hero-green h1 { margin: 0 0 4px; font-size: 21px; font-weight: 800; }
+    .hero-green p { margin: 0; font-size: 13px; opacity: 0.94; }
+
+    .container {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+    .sub-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .sub-tabs button {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .sub-tabs button.active {
+      background: #0d9488;
+      color: #ffffff;
+      border-color: #0d9488;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 640px) {
+      .stats-grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .stats-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .stat-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-left: 4px solid #0d9488;
+    }
+    .stat-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .stat-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: #0d9488;
+      margin-top: 4px;
+    }
+    .stat-val.red { color: var(--danger); }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 14px;
+      background: #ffffff;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-teal { background: #0d9488; color: #ffffff; }
+    .btn-blue { background: #0284c7; color: #ffffff; }
+    .btn-danger { background: #e11d48; color: #ffffff; }
+    .btn-light { background: #e2e8f0; color: var(--text); }
+
+    .badge {
+      display: inline-block;
+      background: #ccfbf1;
+      color: #0f766e;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    /* Agjenda */
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .day-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .day-btn.active {
+      background: #0f766e;
+      color: #ffffff;
+      border-color: #0f766e;
+    }
+    .day-btn strong { display: block; font-size: 14px; }
+    .day-btn span { font-size: 12px; opacity: 0.85; }
+    .done-text { text-decoration: line-through; opacity: 0.6; }
+
+    /* Progress & rows */
+    .progress-wrap {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #0d9488;
+      transition: width 0.2s ease;
+    }
+    .row-flex {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .row-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    /* Udhetimet dark atlas theme */
+    .atlas-wrap {
+      background: #0b1120;
+      color: #f8fafc;
+      min-height: calc(100vh - 48px);
+      padding-bottom: 84px;
+    }
+    .atlas-card {
+      background: #162033;
+      border: 1px solid #263552;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      color: #f8fafc;
+    }
+    .atlas-card input, .atlas-card select {
+      background: #0f172a;
+      color: #f8fafc;
+      border-color: #334155;
+    }
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin-bottom: 10px;
+      padding-bottom: 4px;
+    }
+    .chip {
+      border: 1px solid #334155;
+      background: #162033;
+      color: #e2e8f0;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip.active {
+      background: #38bdf8;
+      color: #0f172a;
+      border-color: #38bdf8;
+    }
+    .cat-pill {
+      display: inline-block;
+      background: #0f172a;
+      color: #38bdf8;
+      border: 1px solid #1e3a8a;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-top: 4px;
+    }
+    .city-header {
+      background: #0f172a;
+      border-left: 4px solid #38bdf8;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin: 14px 0 8px;
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .icon-btn.active-vis {
+      background: #0d9488;
+      border-color: #0d9488;
+      color: #ffffff;
+    }
+    .icon-btn.active-fav {
+      background: #e11d48;
+      border-color: #e11d48;
+      color: #ffffff;
+    }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0f172a;
+      border-top: 1px solid #1e293b;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px;
+      z-index: 35;
+    }
+    .bottom-nav button {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 2px;
+      cursor: pointer;
+    }
+    .bottom-nav button.active { color: #38bdf8; }
+    .calc-box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="top-nav">
+    <button id="nav-farmacia" onclick="switchModule('farmacia')">Farmacia</button>
+    <button id="nav-agjenda" onclick="switchModule('agjenda')">Agjenda</button>
+    <button id="nav-kursimet" onclick="switchModule('kursimet')">Kursimet</button>
+    <button id="nav-udhetimet" class="active" onclick="switchModule('udhetimet')">Udhetimet</button>
+  </nav>
+
+  <!-- 1. FARMACIA -->
+  <section id="mod-farmacia" class="module">
+    <div class="hero-green">
+      <h1>Farmacia Hub Pro</h1>
+      <p>Këshillimi, Regjistri i Barnave &amp; Shurupeve</p>
+    </div>
+    <div class="container">
+      <div class="sub-tabs" id="farm-subtabs">
+        <button class="active" onclick="setFarmTab('regjistri', this)">Regjistri</button>
+        <button onclick="setFarmTab('tabela', this)">Tabela</button>
+        <button onclick="setFarmTab('keshillimi', this)">Këshillimi</button>
+        <button onclick="setFarmTab('menaxho', this)">Menaxho</button>
+        <button onclick="setFarmTab('kuiz', this)">Kuiz</button>
+      </div>
+
+      <div class="stats-grid four">
+        <div class="stat-card"><div class="stat-label">BARNA NË FILTER</div><div class="stat-val" id="f-stat-filter">0</div></div>
+        <div class="stat-card"><div class="stat-label">GJITHSEJ NË BAZË</div><div class="stat-val" id="f-stat-total">0</div></div>
+        <div class="stat-card"><div class="stat-label">SISTEME ORGANIKE</div><div class="stat-val" id="f-stat-sys">0</div></div>
+        <div class="stat-card"><div class="stat-label">PIKËT NË KUIZ</div><div class="stat-val" id="f-stat-quiz">0</div></div>
+      </div>
+
+      <div id="farm-view-regjistri">
+        <div class="card">
+          <input id="f-search" type="text" placeholder="Kërko me emër ose brand (Enap H, Daleron, Brufen...)" oninput="renderFarmacia()" />
+          <label class="stat-label">SISTEMI ORGANIK</label>
+          <select id="f-sys" onchange="renderFarmacia()"><option value="ALL">Të gjitha sistemet</option></select>
+          <label class="stat-label">KATEGORIA</label>
+          <select id="f-cat" onchange="renderFarmacia()"><option value="ALL">Të gjitha kategoritë</option></select>
+        </div>
+        <div id="f-list"></div>
+      </div>
+
+      <div id="farm-view-tabela" style="display:none;" class="card">
+        <h3 style="margin-top:0;">Tabela e Barnave</h3>
+        <div id="f-table-wrap"></div>
+      </div>
+
+      <div id="farm-view-keshillimi" style="display:none;" class="card">
+        <h3 style="margin-top:0;">Këshillimi Farmaceutik</h3>
+        <div id="f-advice-list"></div>
+      </div>
+
+      <div id="farm-view-menaxho" style="display:none;" class="card">
+        <h3 style="margin-top:0;">Shto Bar të Ri</h3>
+        <input id="f-new-generic" type="text" placeholder="Emri generic / substanca aktive" />
+        <input id="f-new-brand" type="text" placeholder="Brand &amp; doza (p.sh. Enap H 10/25mg)" />
+        <input id="f-new-sys" type="text" placeholder="Sistemi organik (p.sh. SISTEMI KARDIOVASKULAR)" />
+        <input id="f-new-cat" type="text" placeholder="Kategoria" />
+        <input id="f-new-dose" type="text" placeholder="Dozimi" />
+        <input id="f-new-note" type="text" placeholder="Përshkrimi &amp; këshilla" />
+        <button class="btn btn-teal" onclick="addDrug()">Shto në Regjistër</button>
+      </div>
+
+      <div id="farm-view-kuiz" style="display:none;" class="card">
+        <h3 style="margin-top:0;">Kuiz Farmakologjie</h3>
+        <p id="f-quiz-q"></p>
+        <div id="f-quiz-opts"></div>
+        <p id="f-quiz-feedback" style="font-weight:700;margin-top:8px;"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. AGJENDA -->
+  <section id="mod-agjenda" class="module">
+    <div class="hero-green">
+      <h1>Kalendari &amp; Agjenda Ditore</h1>
+      <p>Namaz • Kurani • Libër • Ushtrime • Agjenda Personale</p>
+    </div>
+    <div class="container">
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:8px;">Zgjidh ditën:</div>
+        <div class="days-grid" id="agj-days"></div>
+        <span class="badge" id="agj-selected-badge"></span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-label">AKTIVITETE TOTALE</div><div class="stat-val" id="agj-total">0</div></div>
+        <div class="stat-card"><div class="stat-label">TË PËRFUNDUARA</div><div class="stat-val" id="agj-done">0</div></div>
+      </div>
+
+      <div class="card">
+        <h3 id="agj-day-title" style="margin-top:0;">Agjenda Ditore</h3>
+        <input id="agj-task" type="text" placeholder="Shto aktivitet të ri..." />
+        <div class="row-flex">
+          <input id="agj-time" type="time" style="flex:1;" />
+          <input id="agj-cat" type="text" placeholder="Kategoria (p.sh. Ushtrime, Studim, Relaks)" style="flex:1;" />
+        </div>
+        <button class="btn btn-teal" onclick="addAgendaItem()">Shto Aktivitet</button>
+      </div>
+
+      <div class="card">
+        <div class="row-between" style="font-size:11px;font-weight:800;color:var(--muted);margin-bottom:8px;">
+          <span>STATUSI / AKTIVITETI</span>
+          <span>ORA / KATEGORIA</span>
+        </div>
+        <div id="agj-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. KURSIMET -->
+  <section id="mod-kursimet" class="module">
+    <div class="hero-green">
+      <h1>Gjurmuesi i Synimeve &amp; Kursimeve</h1>
+      <p>Planifiko, shto synime të reja dhe kontrollo kursimet e tua</p>
+    </div>
+    <div class="container">
+      <div class="stats-grid three">
+        <div class="stat-card"><div class="stat-label">TOTAL SYNUAR</div><div class="stat-val" id="k-sum-target">0 €</div></div>
+        <div class="stat-card"><div class="stat-label">TOTAL I KURSYER</div><div class="stat-val" id="k-sum-saved">0 €</div></div>
+        <div class="stat-card"><div class="stat-label">EDHE ME DUHEN</div><div class="stat-val red" id="k-sum-need">0 €</div></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;">Shto Synim të Ri</h3>
+        <input id="k-title" type="text" placeholder="Emri i synimit (p.sh. iPhone 18 Pro Max, Vizitë në Turqi)" />
+        <input id="k-target" type="number" step="0.01" placeholder="Shuma e synuar (€)" />
+        <input id="k-initial" type="number" step="0.01" placeholder="Kursyer fillimisht (€, opsionale)" />
+        <button class="btn btn-teal" onclick="addGoal()">Shto Synim</button>
+      </div>
+
+      <div id="k-list"></div>
+    </div>
+  </section>
+
+  <!-- 4. UDHETIMET -->
+  <section id="mod-udhetimet" class="module active">
+    <div class="atlas-wrap">
+      <div style="background:#0f172a;padding:14px 16px;border-bottom:1px solid #1e293b;">
+        <div class="row-between">
+          <div>
+            <h1 style="margin:0;font-size:19px;color:#fff;">Atlasi Global <span style="color:#38bdf8;font-size:14px;">195 Shtete</span></h1>
+          </div>
+          <button class="btn btn-light" style="padding:6px 10px;" onclick="copyTravelSummary()">Kopjo</button>
+        </div>
+        <div class="row-flex" style="margin-top:10px;">
+          <span class="chip" id="u-chip-vis">Të vizituara: 0</span>
+          <span class="chip" id="u-chip-countries">Shtete me vizita: 0 / 195</span>
+          <span class="chip" id="u-chip-fav">Të preferuara: 0</span>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="chip-row" id="u-continents"></div>
+
+        <!-- Pamja kryesore e Eksplorimit / Vizitave / Preferuara / Nga Kosova -->
+        <div id="u-main-explorer">
+          <div class="atlas-card">
+            <label class="stat-label" style="color:#94a3b8;">ZGJEDH SHTETIN</label>
+            <select id="u-country" onchange="onCountryChange()"></select>
+
+            <label class="stat-label" style="color:#94a3b8;">ZGJEDH QYTETIN</label>
+            <select id="u-city-filter" onchange="renderTravel()"><option value="ALL">Të gjitha qytetet</option></select>
+
+            <label class="stat-label" style="color:#94a3b8;">LLOJI I VENDIT</label>
+            <select id="u-cat-filter" onchange="renderTravel()">
+              <option value="ALL">Të gjitha llojet (Lumenj, Ujëvara, Liqene, Parqe, Xhami, Zoo, Biblioteka, Restorante...)</option>
+              <option value="Lumë / Ujëvarë / Liqen">Lumë / Ujëvarë / Liqen</option>
+              <option value="Park / Natyrë">Park / Natyrë</option>
+              <option value="Xhami / Monument">Xhami / Monument</option>
+              <option value="Kopsht Zoologjik">Kopsht Zoologjik</option>
+              <option value="Bibliotekë / Kulturë">Bibliotekë / Kulturë</option>
+              <option value="Lokal / Restorant">Lokal / Restorant</option>
+            </select>
+
+            <input id="u-search" type="text" placeholder="Kërko vend, qytet, ujëvarë, liqen, xhami, restorant..." oninput="renderTravel()" />
+          </div>
+
+          <div class="atlas-card" id="u-country-card"></div>
+
+          <div class="atlas-card">
+            <h3 style="margin-top:0;font-size:15px;">Shto Vend të Ri në këtë Shtet</h3>
+            <div class="row-flex">
+              <input id="u-new-city" type="text" placeholder="Qyteti (p.sh. Stamboll, Antalia, Prishtinë)" style="flex:1;" />
+              <select id="u-new-cat" style="flex:1;">
+                <option value="Lumë / Ujëvarë / Liqen">Lumë / Ujëvarë / Liqen</option>
+                <option value="Park / Natyrë">Park / Natyrë</option>
+                <option value="Xhami / Monument">Xhami / Monument</option>
+                <option value="Kopsht Zoologjik">Kopsht Zoologjik</option>
+                <option value="Bibliotekë / Kulturë">Bibliotekë / Kulturë</option>
+                <option value="Lokal / Restorant">Lokal / Restorant</option>
+              </select>
+            </div>
+            <input id="u-new-place" type="text" placeholder="Emri i vendit (p.sh. Ujëvara Düden, Restorant me pamje...)" />
+            <button class="btn btn-blue" onclick="addPlace()">Shto Vend</button>
+          </div>
+
+          <div id="u-places-list"></div>
+        </div>
+
+        <!-- Kalkulatori i Buxhetit sipas Shtetit Nisjes -> Destinacionit + Shuma jote -->
+        <div id="u-budget-view" style="display:none;">
+          <div class="atlas-card">
+            <h2 style="margin:0 0 6px;font-size:19px;">Kalkulatori i Udhëtimit &amp; Buxhetit</h2>
+            <p style="margin:0 0 12px;color:#94a3b8;font-size:13px;">Zgjidh nga cili shtet po nisesh, ku po shkon, sa ditë dhe vendos shumën tënde në Euro (€).</p>
+
+            <label class="stat-label" style="color:#94a3b8;">NGA CILI SHTET PO UDHËTON (NISJA)</label>
+            <select id="calc-from" onchange="calculateTripBudget()"></select>
+
+            <label class="stat-label" style="color:#94a3b8;">PËR KU PO UDHËTON (DESTINACIONI)</label>
+            <select id="calc-to" onchange="calculateTripBudget()"></select>
+
+            <div class="row-flex">
+              <div style="flex:1;">
+                <label class="stat-label" style="color:#94a3b8;">SA DITË QËNDRIM</label>
+                <input id="calc-days" type="number" min="1" value="5" oninput="calculateTripBudget()" />
+              </div>
+              <div style="flex:1;">
+                <label class="stat-label" style="color:#94a3b8;">SHUMA JOTE E CAKTUAR (€)</label>
+                <input id="calc-amount" type="number" min="0" step="10" placeholder="Shkruaj shumën (p.sh. 650)" oninput="calculateTripBudget()" />
+              </div>
+            </div>
+
+            <div class="row-flex">
+              <div style="flex:1;">
+                <label class="stat-label" style="color:#94a3b8;">TRANSPORTI / BILETA (€)</label>
+                <input id="calc-flight" type="number" min="0" step="10" placeholder="p.sh. 180" oninput="calculateTripBudget()" />
+              </div>
+              <div style="flex:1;">
+                <label class="stat-label" style="color:#94a3b8;">AKOMODIMI / HOTELI (€)</label>
+                <input id="calc-hotel" type="number" min="0" step="10" placeholder="p.sh. 200" oninput="calculateTripBudget()" />
+              </div>
+            </div>
+
+            <div id="calc-result" class="calc-box"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <button id="utab-eksploro" class="active" onclick="setTravelTab('eksploro')">Eksploro</button>
+        <button id="utab-kosova" onclick="setTravelTab('kosova')">Nga Kosova</button>
+        <button id="utab-vizitat" onclick="setTravelTab('vizitat')">Vizitat</button>
+        <button id="utab-preferuar" onclick="setTravelTab('preferuar')">Preferuar</button>
+        <button id="utab-buxheti" onclick="setTravelTab('buxheti')">Buxheti</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    var STORAGE_KEY = "qendraImeFullState_v3";
+
+    var defaultState = {
+      farmacia: {
+        drugs: [
+          {
+            generic: "Enalapril + Hydrochlorothiazide",
+            brand: "Enap H (10/25mg)",
+            system: "SISTEMI KARDIOVASKULAR",
+            category: "Antihipertensiv",
+            dose: "1 tabletë në ditë (në mëngjes)",
+            note: "Për tension të lartë. Merret në mëngjes me ujë. Kujdes te rënia e presionit."
+          },
+          {
+            generic: "Paracetamol",
+            brand: "Daleron (500mg)",
+            system: "SISTEMI NERVOR & ANALGJESIKË",
+            category: "Analgetik / Antipiretik",
+            dose: "1 tabletë çdo 6–8 orë sipas nevojës",
+            note: "Për dhimbje dhe temperaturë. Të mos kalohet doza maksimale ditore."
+          },
+          {
+            generic: "Ibuprofen",
+            brand: "Brufen (400mg)",
+            system: "SISTEMI MUSKULO-SKELETOR",
+            category: "NSAID / Antiinflamator",
+            dose: "1 tabletë pas buke, 2–3 herë në ditë",
+            note: "Për inflamacion dhe dhimbje. Preferohet pas ushqimit për mbrojtje gastrike."
+          },
+          {
+            generic: "Amoxicillin + Clavulanic Acid",
+            brand: "Augmentin (875/125mg)",
+            system: "SISTEMI RESPIRATOR & INFEKSIONE",
+            category: "Antibiotik",
+            dose: "1 tabletë çdo 12 orë",
+            note: "Përfundohet i plotë kursi i përshkruar nga mjeku."
+          },
+          {
+            generic: "Omeprazole",
+            brand: "Losec / Omeprazol (20mg)",
+            system: "SISTEMI GASTROINTESTINAL",
+            category: "Inhibitor i pompës protonike",
+            dose: "1 kapsulë në mëngjes para ushqimit",
+            note: "Për mbrojtje të stomakut dhe refluks."
+          },
+          {
+            generic: "Loratadine",
+            brand: "Claritin / Loratadin (10mg)",
+            system: "IMUNOLOGJI & ALERGJI",
+            category: "Antihistaminik",
+            dose: "1 tabletë 1 herë në ditë",
+            note: "Për simptoma alergjike të rinitit ose urtikaries."
+          }
+        ],
+        quizScore: 0
+      },
+      agjenda: {
+        selectedDay: "E Diel",
+        days: [
+          { name: "E Hënë", date: "23.11" },
+          { name: "E Martë", date: "24.11" },
+          { name: "E Mërkurë", date: "25.11" },
+          { name: "E Enjte", date: "26.11" },
+          { name: "E Premte", date: "27.11" },
+          { name: "E Shtunë", date: "28.11" },
+          { name: "E Diel", date: "29.11" }
+        ],
+        tasksByDay: {
+          "E Hënë": [
+            { title: "Ushtrime fizike & përgatitje hiking", time: "17:00", cat: "Ushtrime", done: false },
+            { title: "Lexim libri & gjuhë e huaj", time: "20:00", cat: "Libër", done: false }
+          ],
+          "E Martë": [
+            { title: "Studim farmakologjie & rishikim", time: "16:30", cat: "Studim", done: false }
+          ],
+          "E Mërkurë": [
+            { title: "Ushtrime kondicioni në shtëpi", time: "17:30", cat: "Ushtrime", done: false }
+          ],
+          "E Enjte": [
+            { title: "Planifikim udhëtimesh & shënime", time: "18:00", cat: "Personale", done: false }
+          ],
+          "E Premte": [
+            { title: "Rutina e mëngjesit & lexim", time: "09:00", cat: "Kurani / Libër", done: false }
+          ],
+          "E Shtunë": [
+            { title: "Ecje në natyrë / fotografim", time: "11:00", cat: "Ushtrime", done: false }
+          ],
+          "E Diel": [
+            { title: "Pastrim, relaks & kohë e lirë", time: "10:00", cat: "Pastrim & Relaks", done: false },
+            { title: "Rishikim i agjendës javore", time: "18:00", cat: "Agjenda Personale", done: false }
+          ]
+        }
+      },
+      kursimet: {
+        goals: [
+          { title: "iPhone 18 Pro Max", target: 1699, saved: 0 },
+          { title: "Vizitë në Turqi", target: 500, saved: 0 }
+        ]
+      },
+      udhetimet: {
+        continent: "Të gjitha",
+        tab: "eksploro",
+        selectedCountry: "Turqia",
+        countries: [
+          {
+            name: "Turqia",
+            continent: "Evropë",
+            capital: "Ankara (Qendra kryesore turistike: Stambolli)",
+            currency: "TRY (₺)",
+            dailyAvg: 65,
+            kosovoNote: "Fluturime direkte çdo ditë nga Prishtina (PRN) drejt Stambollit (IST / SAW) dhe Antalias (AYT), ose udhëtim me autobus ndërkombëtar.",
+            places: [
+              { city: "Stamboll", cat: "Xhami / Monument", name: "Xhamia Blu (Sultanahmet Camii) & Hagia Sophia", visited: false, fav: true },
+              { city: "Stamboll", cat: "Xhami / Monument", name: "Xhamia e Sulejmanijes (Süleymaniye Camii) & Xhamia Ortaköy", visited: false, fav: false },
+              { city: "Stamboll", cat: "Lumë / Ujëvarë / Liqen", name: "Ngushtica e Bosforit (Lundrim & shëtitore buzë ujit)", visited: false, fav: true },
+              { city: "Stamboll", cat: "Park / Natyrë", name: "Parku Emirgan (Emirgan Korusu) & Parku Gülhane", visited: false, fav: false },
+              { city: "Stamboll", cat: "Bibliotekë / Kulturë", name: "Biblioteka Rami (Rami Kütüphanesi) & Biblioteka e Stambollit", visited: false, fav: false },
+              { city: "Stamboll", cat: "Kopsht Zoologjik", name: "Kopshti Zoologjik Faruk Yalçın Zoo & Akvariumi i Stambollit", visited: false, fav: false },
+              { city: "Stamboll", cat: "Lokal / Restorant", name: "Restorantet me pamje në Galata / Karaköy & Çarshia e Erëzave", visited: false, fav: true },
+
+              { city: "Antalia", cat: "Lumë / Ujëvarë / Liqen", name: "Ujëvara e Poshtme dhe e Sipërme Düden (Düden Şelalesi)", visited: false, fav: true },
+              { city: "Antalia", cat: "Lumë / Ujëvarë / Liqen", name: "Ujëvara Kurşunlu & Lumi Manavgat", visited: false, fav: false },
+              { city: "Antalia", cat: "Park / Natyrë", name: "Parku Karaalioglu & Kanioni Köprülü", visited: false, fav: false },
+              { city: "Antalia", cat: "Lokal / Restorant", name: "Restorantet panoramike në Kaleiçi (Qyteti i Vjetër) me pamje nga deti", visited: false, fav: false },
+
+              { city: "Kapadokia (Nevşehir)", cat: "Park / Natyrë", name: "Lugina e Göreme, Lugina e Trëndafilave & Balonat në agim", visited: false, fav: true },
+              { city: "Kapadokia (Nevşehir)", cat: "Lokal / Restorant", name: "Restorante në shpellë me pamje nga oxhaqet zanore", visited: false, fav: false },
+
+              { city: "Bursa", cat: "Park / Natyrë", name: "Mali Uludağ (Teleferiku & natyra)", visited: false, fav: false },
+              { city: "Bursa", cat: "Xhami / Monument", name: "Ulu Cami (Xhamia e Madhe e Bursës) & Koza Han", visited: false, fav: false },
+              { city: "Bursa", cat: "Kopsht Zoologjik", name: "Bursa Hayvanat Bahçesi (Kopshti Zoologjik i Bursës)", visited: false, fav: false },
+
+              { city: "Trabzon & Uzungöl", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni Uzungöl (i rrethuar nga malet e gjelbra)", visited: false, fav: true },
+              { city: "Trabzon & Uzungöl", cat: "Lokal / Restorant", name: "Restorante tradicionale buzë liqenit Uzungöl", visited: false, fav: false },
+
+              { city: "Pamukkale (Denizli)", cat: "Lumë / Ujëvarë / Liqen", name: "Tarracat termale të bardha të Pamukkale & Hierapolis", visited: false, fav: true },
+
+              { city: "Izmir", cat: "Kopsht Zoologjik", name: "Parku i Jetës së Egër në Izmir (İzmir Doğal Yaşam Parkı)", visited: false, fav: false },
+              { city: "Izmir", cat: "Lokal / Restorant", name: "Shëtitorja Kordon & kafenetë buzë Egjeut", visited: false, fav: false },
+
+              { city: "Ankara", cat: "Bibliotekë / Kulturë", name: "Biblioteka Kombëtare Presidenciale (Millet Kütüphanesi)", visited: false, fav: false },
+              { city: "Ankara", cat: "Xhami / Monument", name: "Xhamia Kocatepe & Parku Gençlik", visited: false, fav: false }
+            ]
+          },
+          {
+            name: "Kosova",
+            continent: "Evropë",
+            capital: "Prishtina",
+            currency: "EUR (€)",
+            dailyAvg: 35,
+            kosovoNote: "Udhëtim lokal brenda Kosovës: me veturë ose linja të rregullta ndërurbane nga Prishtina, Prizreni, Peja, Gjakova, Ferizaj, Mitrovica dhe Gjilani.",
+            places: [
+              { city: "Prishtina", cat: "Park / Natyrë", name: "Pylli i Arinjve (Bear Sanctuary Mramor) & Parku i Gërmisë", visited: false, fav: false },
+              { city: "Prishtina", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni i Badovcit & Liqeni i Batllavës", visited: false, fav: false },
+              { city: "Prishtina", cat: "Xhami / Monument", name: "Xhamia e Madhe (Sulltan Mehmet Fatih) & Sheshi Nëna Terezë", visited: false, fav: false },
+              { city: "Prishtina", cat: "Bibliotekë / Kulturë", name: "Biblioteka Kombëtare e Kosovës 'Pjetër Bogdani'", visited: false, fav: false },
+              { city: "Prishtina", cat: "Lokal / Restorant", name: "Kafenetë & restorantet në Qafë / Rruga B / Gërmi", visited: false, fav: false },
+
+              { city: "Prizreni", cat: "Lumë / Ujëvarë / Liqen", name: "Lumi Lumbardh & Ura e Gurit", visited: false, fav: false },
+              { city: "Prizreni", cat: "Xhami / Monument", name: "Xhamia e Sinan Pashës & Kalaja e Prizrenit", visited: false, fav: false },
+              { city: "Prizreni", cat: "Park / Natyrë", name: "Prevalla & Malet e Sharrit", visited: false, fav: false },
+              { city: "Prizreni", cat: "Lokal / Restorant", name: "Restorantet buzë Lumbardhit te Shadërvani", visited: false, fav: false },
+
+              { city: "Peja", cat: "Lumë / Ujëvarë / Liqen", name: "Ujëvara e Drinit të Bardhë (Radavc) & Gryka e Rugovës", visited: false, fav: false },
+              { city: "Peja", cat: "Park / Natyrë", name: "Liqeni i Kuqishtës & Bjeshkët e Nemuna", visited: false, fav: false },
+
+              { city: "Gjakova & Klina", cat: "Lumë / Ujëvarë / Liqen", name: "Ujëvarat e Mirushës & Ura e Fshajtë (Drini i Bardhë)", visited: false, fav: false },
+              { city: "Gjakova & Klina", cat: "Xhami / Monument", name: "Xhamia e Hadumit & Çarshia e Madhe", visited: false, fav: false },
+
+              { city: "Mitrovica", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni Akumulues i Mitrovicës & Lumi Ibër", visited: false, fav: false }
+            ]
+          },
+          {
+            name: "Shqipëria",
+            continent: "Evropë",
+            capital: "Tirana",
+            currency: "ALL (L)",
+            dailyAvg: 55,
+            kosovoNote: "Akses i shpejtë me autobus ose veturë përmes Rrugës së Kombit (Prishtinë–Tiranë / Shkodër / Durrës).",
+            places: [
+              { city: "Tirana", cat: "Park / Natyrë", name: "Parku i Madh i Liqenit Artificial & Mali i Dajtit", visited: false, fav: false },
+              { city: "Tirana", cat: "Xhami / Monument", name: "Xhamia e Et'hem Beut & Xhamia e Namazgjasë", visited: false, fav: false },
+              { city: "Tirana", cat: "Kopsht Zoologjik", name: "Kopshti Zoologjik i Tiranës (Tirana Zoo Park)", visited: false, fav: false },
+              { city: "Tirana", cat: "Bibliotekë / Kulturë", name: "Biblioteka Kombëtare e Shqipërisë & Piramida", visited: false, fav: false },
+              { city: "Tirana", cat: "Lokal / Restorant", name: "Pazari i Ri & Blloku (restorante tradicionale dhe moderne)", visited: false, fav: false },
+
+              { city: "Tropojë & Theth", cat: "Lumë / Ujëvarë / Liqen", name: "Lumi i Valbonës, Ujëvara e Grunasit & Syri i Kaltër i Thethit", visited: false, fav: false },
+              { city: "Shkodër", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni i Shkodrës & Lumi Buna / Ura e Mesit", visited: false, fav: false },
+              { city: "Sarandë & Ksamil", cat: "Lumë / Ujëvarë / Liqen", name: "Syri i Kaltër (Sarandë) & Ishujt e Ksamilit", visited: false, fav: false },
+              { city: "Berat", cat: "Lokal / Restorant", name: "Restorantet tradicionale brenda Kalasë së Beratit & Lumi Osum", visited: false, fav: false }
+            ]
+          },
+          {
+            name: "Maqedonia e Veriut",
+            continent: "Evropë",
+            capital: "Shkupi",
+            currency: "MKD",
+            dailyAvg: 45,
+            kosovoNote: "Afër kufirit me Kosovën; linja të shpeshta me autobus ose veturë drejt Shkupit, Tetovës dhe Ohrit.",
+            places: [
+              { city: "Shkupi", cat: "Lumë / Ujëvarë / Liqen", name: "Kanioni i Matkës (Liqeni & shpellat me varkë)", visited: false, fav: false },
+              { city: "Shkupi", cat: "Kopsht Zoologjik", name: "Kopshti Zoologjik i Shkupit (Skopje Zoo) & Parku i Qytetit", visited: false, fav: false },
+              { city: "Shkupi", cat: "Xhami / Monument", name: "Xhamia e Mustafa Pashës & Çarshia e Vjetër", visited: false, fav: false },
+              { city: "Shkupi", cat: "Lokal / Restorant", name: "Restorantet tradicionale në Çarshinë e Vjetër", visited: false, fav: false },
+              { city: "Ohri", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni i Ohrit & Burimet e Shën Naumit", visited: false, fav: false }
+            ]
+          },
+          {
+            name: "Mali i Zi",
+            continent: "Evropë",
+            capital: "Podgorica",
+            currency: "EUR (€)",
+            dailyAvg: 65,
+            kosovoNote: "Qasje me veturë ose autobus përmes Pejës–Rozhajë ose bregdetit (Ulqin / Budva / Kotor).",
+            places: [
+              { city: "Podgorica", cat: "Lumë / Ujëvarë / Liqen", name: "Ujëvarat e Cemit (Niagara Falls Podgorica) & Liqeni i Shkodrës", visited: false, fav: false },
+              { city: "Kotor", cat: "Park / Natyrë", name: "Gjiri i Kotorrit & Qyteti i Vjetër", visited: false, fav: false },
+              { city: "Žabljak", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni i Zi (Crno Jezero) & Kanioni i Lumit Tara", visited: false, fav: false },
+              { city: "Ulqini", cat: "Lokal / Restorant", name: "Restorantet buzë detit në Kalanë e Ulqinit & Plazhi i Madh", visited: false, fav: false }
+            ]
+          },
+          {
+            name: "Gjermania",
+            continent: "Evropë",
+            capital: "Berlini",
+            currency: "EUR (€)",
+            dailyAvg: 95,
+            kosovoNote: "Fluturime direkte nga Prishtina drejt Mynihut, Frankfurtit, Berlinit, Stutgartit, Dyseldorfit dhe Hamburgut.",
+            places: [
+              { city: "Berlin", cat: "Kopsht Zoologjik", name: "Zoologischer Garten Berlin (Kopshti Zoologjik i Berlinit)", visited: false, fav: false },
+              { city: "Berlin", cat: "Bibliotekë / Kulturë", name: "Staatsbibliothek zu Berlin & Porta e Brandenburgut", visited: false, fav: false },
+              { city: "Mynih", cat: "Park / Natyrë", name: "Englischer Garten & Lumi Isar", visited: false, fav: false },
+              { city: "Mynih", cat: "Lokal / Restorant", name: "Kafenetë & restorantet te Marienplatz / Viktualienmarkt", visited: false, fav: false }
+            ]
+          },
+          {
+            name: "Franca",
+            continent: "Evropë",
+            capital: "Parisi",
+            currency: "EUR (€)",
+            dailyAvg: 110,
+            kosovoNote: "Fluturime direkte sezonale dhe me lidhje nga Prishtina drejt Parisit dhe Lionit.",
+            places: [
+              { city: "Paris", cat: "Lumë / Ujëvarë / Liqen", name: "Lumi Sena (Lundrim) & Kopshtet e Luksemburgut", visited: false, fav: false },
+              { city: "Paris", cat: "Bibliotekë / Kulturë", name: "Bibliothèque Nationale de France (Richelieu) & Muzeu i Luvrit", visited: false, fav: false },
+              { city: "Paris", cat: "Lokal / Restorant", name: "Kafenetë klasike në Montmartre & Champs-Élysées", visited: false, fav: false }
+            ]
+          },
+          {
+            name: "Zvicra",
+            continent: "Evropë",
+            capital: "Berna",
+            currency: "CHF",
+            dailyAvg: 135,
+            kosovoNote: "Fluturime direkte nga Prishtina drejt Cyrihut, Gjenevës dhe Bazelit.",
+            places: [
+              { city: "Cyrih", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni i Cyrihut & Ujëvarat e Rinit (Rheinfall)", visited: false, fav: false },
+              { city: "Interlaken", cat: "Park / Natyrë", name: "Liqeni Brienz, Liqeni Thun & Ujëvarat Lauterbrunnen", visited: false, fav: false },
+              { city: "Bazel", cat: "Kopsht Zoologjik", name: "Zoo Basel", visited: false, fav: false }
+            ]
+          },
+          {
+            name: "Italia",
+            continent: "Evropë",
+            capital: "Roma",
+            currency: "EUR (€)",
+            dailyAvg: 95,
+            kosovoNote: "Fluturime direkte ose me lidhje nga rajoni drejt Romës, Milanos dhe Venecias.",
+            places: [
+              { city: "Romë", cat: "Park / Natyrë", name: "Villa Borghese & Lumi Tiber", visited: false, fav: false },
+              { city: "Romë", cat: "Lokal / Restorant", name: "Restorante autentike në Trastevere & Piazza Navona", visited: false, fav: false },
+              { city: "Milano", cat: "Bibliotekë / Kulturë", name: "Biblioteca Ambrosiana & Duomo di Milano", visited: false, fav: false }
+            ]
+          },
+          {
+            name: "Japonia",
+            continent: "Azi",
+            capital: "Tokio",
+            currency: "JPY (¥)",
+            dailyAvg: 115,
+            kosovoNote: "Fluturime ndërkombëtare nga Prishtina me një ndalesë (Stamboll / Doha / Vjenë) drejt Tokios.",
+            places: [
+              { city: "Tokio", cat: "Park / Natyrë", name: "Parku Ueno, Shinjuku Gyoen & Kopshti Zoologjik Ueno", visited: false, fav: false },
+              { city: "Kioto", cat: "Park / Natyrë", name: "Pylli i Bambusë Arashiyama & Lumi Katsura", visited: false, fav: false },
+              { city: "Fuji", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni Kawaguchiko me pamje nga Mali Fuji", visited: false, fav: false }
+            ]
+          },
+          {
+            name: "Emiratet e Bashkuara Arabe",
+            continent: "Azi",
+            capital: "Abu Dabi",
+            currency: "AED",
+            dailyAvg: 125,
+            kosovoNote: "Fluturime me lidhje ose sezonale nga Prishtina / Shkupi drejt Dubait dhe Abu Dabit.",
+            places: [
+              { city: "Dubai", cat: "Lumë / Ujëvarë / Liqen", name: "Shatërvani i Dubait (Dubai Fountain) & Dubai Creek", visited: false, fav: false },
+              { city: "Dubai", cat: "Bibliotekë / Kulturë", name: "Biblioteka Mohammed Bin Rashid", visited: false, fav: false },
+              { city: "Abu Dabi", cat: "Xhami / Monument", name: "Xhamia e Madhe Sheikh Zayed", visited: false, fav: false }
+            ]
+          },
+          {
+            name: "Maroku",
+            continent: "Afrikë",
+            capital: "Rabati",
+            currency: "MAD",
+            dailyAvg: 60,
+            kosovoNote: "Fluturime me lidhje nëpër Evropë drejt Kazablankës ose Marakeshit.",
+            places: [
+              { city: "Marakesh", cat: "Park / Natyrë", name: "Kopshti Majorelle & Ujëvarat Ouzoud", visited: false, fav: false },
+              { city: "Kazablanka", cat: "Xhami / Monument", name: "Xhamia Hassan II buzë oqeanit", visited: false, fav: false }
+            ]
+          },
+          {
+            name: "Shtetet e Bashkuara",
+            continent: "Amerikë",
+            capital: "Uashington, D.C.",
+            currency: "USD ($)",
+            dailyAvg: 145,
+            kosovoNote: "Fluturime ndërkontinentale nga Prishtina me një ndalesë në Evropë.",
+            places: [
+              { city: "New York", cat: "Park / Natyrë", name: "Central Park & Ujëvarat e Niagarës (NY)", visited: false, fav: false },
+              { city: "New York", cat: "Bibliotekë / Kulturë", name: "New York Public Library", visited: false, fav: false }
+            ]
+          }
+        ]
+      }
+    };
+
+    var state = JSON.parse(JSON.stringify(defaultState));
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed.farmacia && parsed.farmacia.drugs) state.farmacia = parsed.farmacia;
+        if (parsed.agjenda && parsed.agjenda.tasksByDay) state.agjenda = parsed.agjenda;
+        if (parsed.kursimet && parsed.kursimet.goals) state.kursimet = parsed.kursimet;
+        if (parsed.udhetimet && parsed.udhetimet.countries) state.udhetimet = parsed.udhetimet;
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function switchModule(mod) {
+      var mods = ["farmacia", "agjenda", "kursimet", "udhetimet"];
+      for (var i = 0; i < mods.length; i++) {
+        var m = mods[i];
+        document.getElementById("mod-" + m).classList.toggle("active", m === mod);
+        document.getElementById("nav-" + m).classList.toggle("active", m === mod);
+      }
+    }
+
+    /* ---------------- FARMACIA ---------------- */
+    function setFarmTab(tab, btn) {
+      var views = ["regjistri", "tabela", "keshillimi", "menaxho", "kuiz"];
+      for (var i = 0; i < views.length; i++) {
+        document.getElementById("farm-view-" + views[i]).style.display = views[i] === tab ? "block" : "none";
+      }
+      var btns = document.querySelectorAll("#farm-subtabs button");
+      for (var j = 0; j < btns.length; j++) btns[j].classList.remove("active");
+      if (btn) btn.classList.add("active");
+      renderFarmacia();
+    }
+
+    function getFilteredDrugs() {
+      var q = (document.getElementById("f-search").value || "").toLowerCase().trim();
+      var sys = document.getElementById("f-sys").value;
+      var cat = document.getElementById("f-cat").value;
+      var out = [];
+      for (var i = 0; i < state.farmacia.drugs.length; i++) {
+        var d = state.farmacia.drugs[i];
+        var matchSys = sys === "ALL" || d.system === sys;
+        var matchCat = cat === "ALL" || d.category === cat;
+        var matchQ = !q ||
+          (d.generic || "").toLowerCase().indexOf(q) !== -1 ||
+          (d.brand || "").toLowerCase().indexOf(q) !== -1 ||
+          (d.category || "").toLowerCase().indexOf(q) !== -1;
+        if (matchSys && matchCat && matchQ) out.push({ drug: d, idx: i });
+      }
+      return out;
+    }
+
+    function refreshDrugFilters() {
+      var sysSel = document.getElementById("f-sys");
+      var catSel = document.getElementById("f-cat");
+      var curSys = sysSel.value || "ALL";
+      var curCat = catSel.value || "ALL";
+      var systems = {}, categories = {};
+      for (var i = 0; i < state.farmacia.drugs.length; i++) {
+        if (state.farmacia.drugs[i].system) systems[state.farmacia.drugs[i].system] = true;
+        if (state.farmacia.drugs[i].category) categories[state.farmacia.drugs[i].category] = true;
+      }
+      sysSel.innerHTML = "<option value='ALL'>Të gjitha sistemet</option>";
+      for (var s in systems) {
+        sysSel.innerHTML += "<option value=\"" + s + "\"" + (curSys === s ? " selected" : "") + ">" + s + "</option>";
+      }
+      catSel.innerHTML = "<option value='ALL'>Të gjitha kategoritë</option>";
+      for (var c in categories) {
+        catSel.innerHTML += "<option value=\"" + c + "\"" + (curCat === c ? " selected" : "") + ">" + c + "</option>";
+      }
+    }
+
+    function addDrug() {
+      var generic = document.getElementById("f-new-generic").value.trim();
+      if (!generic) return;
+      state.farmacia.drugs.unshift({
+        generic: generic,
+        brand: document.getElementById("f-new-brand").value.trim() || "Generic",
+        system: document.getElementById("f-new-sys").value.trim() || "SISTEM I PËRGJITHSHËM",
+        category: document.getElementById("f-new-cat").value.trim() || "Të tjera",
+        dose: document.getElementById("f-new-dose").value.trim() || "Sipas udhëzimit",
+        note: document.getElementById("f-new-note").value.trim() || ""
+      });
+      document.getElementById("f-new-generic").value = "";
+      document.getElementById("f-new-brand").value = "";
+      document.getElementById("f-new-sys").value = "";
+      document.getElementById("f-new-cat").value = "";
+      document.getElementById("f-new-dose").value = "";
+      document.getElementById("f-new-note").value = "";
+      saveState();
+      refreshDrugFilters();
+      renderFarmacia();
+    }
+
+    function deleteDrug(idx) {
+      state.farmacia.drugs.splice(idx, 1);
+      saveState();
+      refreshDrugFilters();
+      renderFarmacia();
+    }
+
+    function answerQuiz(ok) {
+      var fb = document.getElementById("f-quiz-feedback");
+      if (ok) {
+        state.farmacia.quizScore += 10;
+        fb.style.color = "#0f766e";
+        fb.textContent = "Saktë! +10 pikë";
+      } else {
+        fb.style.color = "#e11d48";
+        fb.textContent = "Jo saktë — provo sërish!";
+      }
+      saveState();
+      renderFarmacia();
+    }
+
+    function renderFarmacia() {
+      refreshDrugFilters();
+      var filtered = getFilteredDrugs();
+      var sysMap = {};
+      for (var i = 0; i < state.farmacia.drugs.length; i++) {
+        if (state.farmacia.drugs[i].system) sysMap[state.farmacia.drugs[i].system] = true;
+      }
+      document.getElementById("f-stat-filter").textContent = filtered.length;
+      document.getElementById("f-stat-total").textContent = state.farmacia.drugs.length;
+      document.getElementById("f-stat-sys").textContent = Object.keys(sysMap).length;
+      document.getElementById("f-stat-quiz").textContent = state.farmacia.quizScore;
+
+      var listEl = document.getElementById("f-list");
+      listEl.innerHTML = "";
+      for (var k = 0; k < filtered.length; k++) {
+        var item = filtered[k];
+        var d = item.drug;
+        listEl.innerHTML +=
+          "<div class='card'>" +
+            "<div class='row-between'>" +
+              "<h3 style='margin:0;font-size:18px;'>" + d.generic + "</h3>" +
+              "<span class='badge'>" + d.system + "</span>" +
+            "</div>" +
+            "<p style='margin:8px 0 4px;color:#0284c7;font-weight:700;'>Brand: " + d.brand + "</p>" +
+            "<p style='margin:0 0 6px;font-weight:600;'>Dozimi: " + d.dose + "</p>" +
+            "<p style='margin:0 0 10px;color:var(--muted);font-size:14px;'>" + d.note + "</p>" +
+            "<button class='btn btn-danger' onclick='deleteDrug(" + item.idx + ")'>Fshi</button>" +
+          "</div>";
+      }
+
+      var tbl = "<table style='width:100%;border-collapse:collapse;font-size:13px;'><tr><th style='text-align:left;padding:6px;border-bottom:1px solid var(--border);'>Substanca</th><th style='text-align:left;padding:6px;border-bottom:1px solid var(--border);'>Brand</th><th style='text-align:left;padding:6px;border-bottom:1px solid var(--border);'>Dozimi</th></tr>";
+      for (var t = 0; t < state.farmacia.drugs.length; t++) {
+        var td = state.farmacia.drugs[t];
+        tbl += "<tr><td style='padding:6px;border-bottom:1px solid var(--border);'>" + td.generic + "</td><td style='padding:6px;border-bottom:1px solid var(--border);'>" + td.brand + "</td><td style='padding:6px;border-bottom:1px solid var(--border);'>" + td.dose + "</td></tr>";
+      }
+      tbl += "</table>";
+      document.getElementById("f-table-wrap").innerHTML = tbl;
+
+      var advEl = document.getElementById("f-advice-list");
+      advEl.innerHTML = "";
+      for (var a = 0; a < state.farmacia.drugs.length; a++) {
+        var ad = state.farmacia.drugs[a];
+        advEl.innerHTML += "<p><strong>" + ad.brand + ":</strong> " + (ad.note || ad.dose) + "</p>";
+      }
+
+      var firstDrug = state.farmacia.drugs[0];
+      document.getElementById("f-quiz-q").textContent = firstDrug
+        ? "Cili është dozimi i zakonshëm për " + firstDrug.brand + "?"
+        : "Shto barna te tab-i Menaxho për kuiz.";
+      document.getElementById("f-quiz-opts").innerHTML = firstDrug
+        ? "<button class='btn btn-teal' style='margin-right:8px;' onclick='answerQuiz(true)'>" + firstDrug.dose + "</button>" +
+          "<button class='btn btn-light' onclick='answerQuiz(false)'>3 herë në ditë pas ushqimit</button>"
+        : "";
+    }
+
+    /* ---------------- AGJENDA ---------------- */
+    function selectDay(dayName) {
+      state.agjenda.selectedDay = dayName;
+      if (!state.agjenda.tasksByDay[dayName]) state.agjenda.tasksByDay[dayName] = [];
+      saveState();
+      renderAgjenda();
+    }
+
+    function addAgendaItem() {
+      var title = document.getElementById("agj-task").value.trim();
+      if (!title) return;
+      var day = state.agjenda.selectedDay;
+      if (!state.agjenda.tasksByDay[day]) state.agjenda.tasksByDay[day] = [];
+      state.agjenda.tasksByDay[day].push({
+        title: title,
+        time: document.getElementById("agj-time").value || "09:00",
+        cat: document.getElementById("agj-cat").value.trim() || "Personale",
+        done: false
+      });
+      document.getElementById("agj-task").value = "";
+      document.getElementById("agj-cat").value = "";
+      saveState();
+      renderAgjenda();
+    }
+
+    function toggleAgendaItem(idx) {
+      var list = state.agjenda.tasksByDay[state.agjenda.selectedDay] || [];
+      if (!list[idx]) return;
+      list[idx].done = !list[idx].done;
+      saveState();
+      renderAgjenda();
+    }
+
+    function deleteAgendaItem(idx) {
+      var list = state.agjenda.tasksByDay[state.agjenda.selectedDay] || [];
+      list.splice(idx, 1);
+      saveState();
+      renderAgjenda();
+    }
+
+    function renderAgjenda() {
+      var daysEl = document.getElementById("agj-days");
+      daysEl.innerHTML = "";
+      var activeDate = "";
+      for (var i = 0; i < state.agjenda.days.length; i++) {
+        var d = state.agjenda.days[i];
+        var isSel = d.name === state.agjenda.selectedDay;
+        if (isSel) activeDate = d.date;
+        daysEl.innerHTML +=
+          "<button class='day-btn " + (isSel ? "active" : "") + "' onclick='selectDay(\"" + d.name + "\")'>" +
+            "<strong>" + d.name + "</strong><span>" + d.date + "</span>" +
+          "</button>";
+      }
+      document.getElementById("agj-selected-badge").textContent = state.agjenda.selectedDay + " • " + activeDate + ".2026";
+      document.getElementById("agj-day-title").textContent = "Agjenda — " + state.agjenda.selectedDay;
+
+      var tasks = state.agjenda.tasksByDay[state.agjenda.selectedDay] || [];
+      var doneCount = 0;
+      var listEl = document.getElementById("agj-list");
+      listEl.innerHTML = "";
+      for (var j = 0; j < tasks.length; j++) {
+        var t = tasks[j];
+        if (t.done) doneCount++;
+        listEl.innerHTML +=
+          "<div class='row-between' style='padding:10px 0;border-bottom:1px solid var(--border);'>" +
+            "<div class='" + (t.done ? "done-text" : "") + "'>" +
+              "<input type='checkbox' style='width:auto;margin:0 8px 0 0;' " + (t.done ? "checked" : "") + " onchange='toggleAgendaItem(" + j + ")' />" +
+              "<strong>" + t.title + "</strong>" +
+            "</div>" +
+            "<div class='row-flex'>" +
+              "<span class='badge'>" + t.time + " • " + t.cat + "</span>" +
+              "<button class='btn btn-danger' style='padding:5px 9px;' onclick='deleteAgendaItem(" + j + ")'>X</button>" +
+            "</div>" +
+          "</div>";
+      }
+      document.getElementById("agj-total").textContent = tasks.length;
+      document.getElementById("agj-done").textContent = doneCount;
+    }
+
+    /* ---------------- KURSIMET ---------------- */
+    function addGoal() {
+      var title = document.getElementById("k-title").value.trim();
+      var target = parseFloat(document.getElementById("k-target").value);
+      var initial = parseFloat(document.getElementById("k-initial").value) || 0;
+      if (!title || isNaN(target) || target <= 0) return;
+      state.kursimet.goals.push({ title: title, target: target, saved: initial });
+      document.getElementById("k-title").value = "";
+      document.getElementById("k-target").value = "";
+      document.getElementById("k-initial").value = "";
+      saveState();
+      renderKursimet();
+    }
+
+    function changeGoal(idx) {
+      var inp = document.getElementById("k-delta-" + idx);
+      var delta = parseFloat(inp.value);
+      if (isNaN(delta)) return;
+      state.kursimet.goals[idx].saved = Math.max(0, (Number(state.kursimet.goals[idx].saved) || 0) + delta);
+      inp.value = "";
+      saveState();
+      renderKursimet();
+    }
+
+    function resetGoal(idx) {
+      state.kursimet.goals[idx].saved = 0;
+      saveState();
+      renderKursimet();
+    }
+
+    function deleteGoal(idx) {
+      state.kursimet.goals.splice(idx, 1);
+      saveState();
+      renderKursimet();
+    }
+
+    function renderKursimet() {
+      var totTarget = 0, totSaved = 0;
+      var listEl = document.getElementById("k-list");
+      listEl.innerHTML = "";
+      for (var i = 0; i < state.kursimet.goals.length; i++) {
+        var g = state.kursimet.goals[i];
+        var saved = Number(g.saved) || 0;
+        var target = Number(g.target) || 1;
+        totTarget += target;
+        totSaved += saved;
+        var pct = Math.min(100, Math.round((saved / target) * 100));
+        var left = Math.max(0, target - saved);
+
+        listEl.innerHTML +=
+          "<div class='card'>" +
+            "<div class='row-between'>" +
+              "<h3 style='margin:0;'>" + g.title + "</h3>" +
+              "<div class='row-flex'>" +
+                "<strong style='color:#0d9488;font-size:18px;'>" + target + " €</strong>" +
+                "<button class='btn btn-light' onclick='deleteGoal(" + i + ")'>🗑</button>" +
+              "</div>" +
+            "</div>" +
+            "<div class='progress-wrap'><div class='progress-fill' style='width:" + pct + "%;'></div></div>" +
+            "<div class='row-between' style='font-size:13px;color:var(--muted);margin-bottom:10px;'>" +
+              "<span>Kursyer: " + saved + " € (" + pct + "%)</span>" +
+              "<span>Duhen edhe: " + left + " €</span>" +
+            "</div>" +
+            "<div class='row-flex'>" +
+              "<input id='k-delta-" + i + "' type='number' step='0.01' placeholder='€ (+ ose -)' style='flex:1;margin:0;' />" +
+              "<button class='btn btn-teal' onclick='changeGoal(" + i + ")'>Ndrysho</button>" +
+              "<button class='btn btn-danger' onclick='resetGoal(" + i + ")'>Kthe në 0</button>" +
+            "</div>" +
+          "</div>";
+      }
+      document.getElementById("k-sum-target").textContent = totTarget + " €";
+      document.getElementById("k-sum-saved").textContent = totSaved + " €";
+      document.getElementById("k-sum-need").textContent = Math.max(0, totTarget - totSaved) + " €";
+    }
+
+    /* ---------------- UDHETIMET ---------------- */
+    function setTravelTab(tab) {
+      state.udhetimet.tab = tab;
+      var tabs = ["eksploro", "kosova", "vizitat", "preferuar", "buxheti"];
+      for (var i = 0; i < tabs.length; i++) {
+        document.getElementById("utab-" + tabs[i]).classList.toggle("active", tabs[i] === tab);
+      }
+      var isBudget = tab === "buxheti";
+      document.getElementById("u-main-explorer").style.display = isBudget ? "none" : "block";
+      document.getElementById("u-budget-view").style.display = isBudget ? "block" : "none";
+      if (isBudget) {
+        populateBudgetCountries();
+        calculateTripBudget();
+      } else {
+        renderTravel();
+      }
+    }
+
+    function setContinent(cont) {
+      state.udhetimet.continent = cont;
+      document.getElementById("u-city-filter").value = "ALL";
+      renderTravel();
+    }
+
+    function onCountryChange() {
+      state.udhetimet.selectedCountry = document.getElementById("u-country").value;
+      document.getElementById("u-city-filter").value = "ALL";
+      saveState();
+      renderTravel();
+    }
+
+    function togglePlaceProp(placeIdx, prop) {
+      var c = getSelectedCountryObj();
+      if (!c || !c.places[placeIdx]) return;
+      c.places[placeIdx][prop] = !c.places[placeIdx][prop];
+      saveState();
+      renderTravel();
+    }
+
+    function addPlace() {
+      var name = document.getElementById("u-new-place").value.trim();
+      var city = document.getElementById("u-new-city").value.trim() || "Qyteti kryesor";
+      var cat = document.getElementById("u-new-cat").value;
+      if (!name) return;
+      var c = getSelectedCountryObj();
+      if (!c) return;
+      c.places.push({ city: city, cat: cat, name: name, visited: false, fav: false });
+      document.getElementById("u-new-place").value = "";
+      document.getElementById("u-new-city").value = "";
+      saveState();
+      renderTravel();
+    }
+
+    function copyTravelSummary() {
+      var c = getSelectedCountryObj();
+      var txt = c ? (c.name + " (" + c.capital + ") - " + c.places.length + " vende") : "Atlasi Global";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(function () {});
+      }
+    }
+
+    function getSelectedCountryObj() {
+      for (var i = 0; i < state.udhetimet.countries.length; i++) {
+        if (state.udhetimet.countries[i].name === state.udhetimet.selectedCountry) {
+          return state.udhetimet.countries[i];
+        }
+      }
+      return state.udhetimet.countries[0];
+    }
+
+    function populateBudgetCountries() {
+      var fromSel = document.getElementById("calc-from");
+      var toSel = document.getElementById("calc-to");
+      var prevFrom = fromSel.value || "Kosova";
+      var prevTo = toSel.value || state.udhetimet.selectedCountry || "Turqia";
+      fromSel.innerHTML = "";
+      toSel.innerHTML = "";
+      for (var i = 0; i < state.udhetimet.countries.length; i++) {
+        var name = state.udhetimet.countries[i].name;
+        fromSel.innerHTML += "<option value=\"" + name + "\"" + (name === prevFrom ? " selected" : "") + ">" + name + "</option>";
+        toSel.innerHTML += "<option value=\"" + name + "\"" + (name === prevTo ? " selected" : "") + ">" + name + "</option>";
+      }
+    }
+
+    function calculateTripBudget() {
+      var fromName = document.getElementById("calc-from").value;
+      var toName = document.getElementById("calc-to").value;
+      var days = Math.max(1, parseInt(document.getElementById("calc-days").value, 10) || 1);
+      var myBudget = parseFloat(document.getElementById("calc-amount").value);
+      var flight = parseFloat(document.getElementById("calc-flight").value) || 0;
+      var hotel = parseFloat(document.getElementById("calc-hotel").value) || 0;
+
+      var destObj = null;
+      for (var i = 0; i < state.udhetimet.countries.length; i++) {
+        if (state.udhetimet.countries[i].name === toName) destObj = state.udhetimet.countries[i];
+      }
+      var dailyRef = destObj ? (destObj.dailyAvg || 70) : 70;
+      var curr = destObj ? destObj.currency : "EUR (€)";
+      var estLiving = days * dailyRef;
+      var totalEst = flight + hotel + estLiving;
+
+      var resEl = document.getElementById("calc-result");
+      if (isNaN(myBudget)) {
+        resEl.innerHTML =
+          "<strong>Itinerari:</strong> " + fromName + " → " + toName + " (" + days + " ditë)<br>" +
+          "<span style='color:#94a3b8;font-size:13px;'>Valuta vendase: " + curr + " • Shpenzim mesatar ditor (ushqim/transport lokal/hyrje): ~" + dailyRef + " € / ditë</span><br><br>" +
+          "Shkruaj shumën tënde në kutinë <strong>SHUMA JOTE E CAKTUAR (€)</strong> më sipër për të parë kalkulimin e saktë.";
+        return;
+      }
+
+      var fixedCosts = flight + hotel;
+      var remainingForDaily = myBudget - fixedCosts;
+      var perDayAvailable = remainingForDaily / days;
+      var diff = myBudget - totalEst;
+
+      resEl.innerHTML =
+        "<div style='font-size:15px;font-weight:800;color:#38bdf8;margin-bottom:6px;'>" + fromName + " → " + toName + " (" + days + " ditë)</div>" +
+        "<div>• Shuma jote e caktuar: <strong>" + myBudget.toFixed(2) + " €</strong></div>" +
+        "<div>• Transport + Hotel të vendosura: <strong>" + fixedCosts.toFixed(2) + " €</strong></div>" +
+        "<div>• Të mbeten për shpenzime ditore (ushqim, lokale, atraksione): <strong>" + remainingForDaily.toFixed(2) + " €</strong> (" + perDayAvailable.toFixed(2) + " € / ditë)</div>" +
+        "<div style='margin-top:8px;padding-top:8px;border-top:1px solid #334155;'>" +
+          (diff >= 0
+            ? "<span style='color:#34d399;font-weight:700;'>✓ Buxheti yt mjafton! Ke rreth +" + diff.toFixed(2) + " € rezervë mbi mesataren (" + totalEst.toFixed(2) + " €).</span>"
+            : "<span style='color:#fb7185;font-weight:700;'>! Për një udhëtim komod me mesataren (" + totalEst.toFixed(2) + " €), duhen edhe " + Math.abs(diff).toFixed(2) + " €.</span>") +
+        "</div>";
+    }
+
+    function renderTravel() {
+      var continents = ["Të gjitha", "Evropë", "Azi", "Amerikë", "Afrikë"];
+      var chipEl = document.getElementById("u-continents");
+      chipEl.innerHTML = "";
+      for (var i = 0; i < continents.length; i++) {
+        var ct = continents[i];
+        chipEl.innerHTML += "<button class='chip " + (state.udhetimet.continent === ct ? "active" : "") + "' onclick='setContinent(\"" + ct + "\")'>" + ct + "</button>";
+      }
+
+      var sel = document.getElementById("u-country");
+      sel.innerHTML = "";
+      var filteredCountries = [];
+      for (var j = 0; j < state.udhetimet.countries.length; j++) {
+        var co = state.udhetimet.countries[j];
+        if (state.udhetimet.continent === "Të gjitha" || co.continent === state.udhetimet.continent) {
+          filteredCountries.push(co);
+          sel.innerHTML += "<option value=\"" + co.name + "\"" + (co.name === state.udhetimet.selectedCountry ? " selected" : "") + ">" + co.name + "</option>";
+        }
+      }
+      if (filteredCountries.length) {
+        var matchCur = false;
+        for (var m = 0; m < filteredCountries.length; m++) {
+          if (filteredCountries[m].name === state.udhetimet.selectedCountry) matchCur = true;
+        }
+        if (!matchCur) {
+          state.udhetimet.selectedCountry = filteredCountries[0].name;
+          sel.value = filteredCountries[0].name;
+        }
+      }
+
+      var c = getSelectedCountryObj();
+
+      // Populate cities dropdown for selected country
+      var citySel = document.getElementById("u-city-filter");
+      var curCity = citySel.value || "ALL";
+      var citiesMap = {};
+      for (var ctIdx = 0; ctIdx < c.places.length; ctIdx++) {
+        var cName = c.places[ctIdx].city || "Qyteti kryesor";
+        citiesMap[cName] = true;
+      }
+      citySel.innerHTML = "<option value='ALL'>Të gjitha qytetet (" + Object.keys(citiesMap).length + ")</option>";
+      for (var cityKey in citiesMap) {
+        citySel.innerHTML += "<option value=\"" + cityKey + "\"" + (curCity === cityKey ? " selected" : "") + ">" + cityKey + "</option>";
+      }
+      if (curCity !== "ALL" && !citiesMap[curCity]) {
+        citySel.value = "ALL";
+        curCity = "ALL";
+      }
+
+      var visitedTotal = 0, countriesVisited = 0, favTotal = 0;
+      for (var x = 0; x < state.udhetimet.countries.length; x++) {
+        var hasVis = false;
+        for (var y = 0; y < state.udhetimet.countries[x].places.length; y++) {
+          var plAll = state.udhetimet.countries[x].places[y];
+          if (plAll.visited) {
+            visitedTotal++;
+            hasVis = true;
+          }
+          if (plAll.fav) favTotal++;
+        }
+        if (hasVis) countriesVisited++;
+      }
+      document.getElementById("u-chip-vis").textContent = "Të vizituara: " + visitedTotal;
+      document.getElementById("u-chip-countries").textContent = "Shtete me vizita: " + countriesVisited + " / 195";
+      document.getElementById("u-chip-fav").textContent = "Të preferuara: " + favTotal;
+
+      var cVisited = 0;
+      for (var z = 0; z < c.places.length; z++) if (c.places[z].visited) cVisited++;
+      var cPct = c.places.length ? Math.round((cVisited / c.places.length) * 100) : 0;
+
+      var extraTabBox = "";
+      if (state.udhetimet.tab === "kosova") {
+        extraTabBox = "<div style='background:#0f172a;border-left:4px solid #38bdf8;padding:10px;border-radius:8px;font-size:13px;margin:10px 0;'>✈ <strong>Nga Kosova:</strong> " + c.kosovoNote + "</div>";
+      }
+
+      document.getElementById("u-country-card").innerHTML =
+        "<div class='row-between'><h2 style='margin:0;font-size:20px;'>" + c.name + "</h2><span class='badge' style='background:#1e3a8a;color:#93c5fd;'>" + c.continent + "</span></div>" +
+        "<p style='color:#94a3b8;font-size:13px;margin:6px 0 8px;'>Kryeqyteti: " + c.capital + " • Valuta: " + c.currency + "</p>" +
+        extraTabBox +
+        "<div style='font-size:13px;color:#cbd5e1;'>Të vizituara në " + c.name + ": " + cVisited + " / " + c.places.length + " (" + cPct + "%)</div>" +
+        "<div class='progress-wrap' style='background:#0f172a;'><div class='progress-fill' style='width:" + cPct + "%;background:#3b82f6;'></div></div>";
+
+      var q = (document.getElementById("u-search").value || "").toLowerCase().trim();
+      var selectedCat = document.getElementById("u-cat-filter").value;
+      var listEl = document.getElementById("u-places-list");
+      listEl.innerHTML = "";
+
+      var groupedByCity = {};
+      for (var p = 0; p < c.places.length; p++) {
+        var pl = c.places[p];
+        var plCity = pl.city || "Qyteti kryesor";
+        var plCat = pl.cat || "Park / Natyrë";
+        if (state.udhetimet.tab === "vizitat" && !pl.visited) continue;
+        if (state.udhetimet.tab === "preferuar" && !pl.fav) continue;
+        if (curCity !== "ALL" && plCity !== curCity) continue;
+        if (selectedCat !== "ALL" && plCat !== selectedCat) continue;
+        if (q && pl.name.toLowerCase().indexOf(q) === -1 && plCity.toLowerCase().indexOf(q) === -1 && plCat.toLowerCase().indexOf(q) === -1) continue;
+
+        if (!groupedByCity[plCity]) groupedByCity[plCity] = [];
+        groupedByCity[plCity].push({ place: pl, idx: p });
+      }
+
+      var hasAny = false;
+      for (var cityName in groupedByCity) {
+        hasAny = true;
+        var items = groupedByCity[cityName];
+        var cityVisitedCount = 0;
+        for (var cv = 0; cv < items.length; cv++) if (items[cv].place.visited) cityVisitedCount++;
+
+        listEl.innerHTML +=
+          "<div class='city-header'>" +
+            "<span>📍 " + cityName + "</span>" +
+            "<span style='font-size:12px;color:#94a3b8;'>" + cityVisitedCount + " / " + items.length + "</span>" +
+          "</div>";
+
+        for (var idxItem = 0; idxItem < items.length; idxItem++) {
+          var obj = items[idxItem];
+          var pObj = obj.place;
+          listEl.innerHTML +=
+            "<div class='atlas-card'>" +
+              "<div class='row-between'>" +
+                "<div>" +
+                  "<strong style='font-size:15px;display:block;'>" + pObj.name + "</strong>" +
+                  "<span class='cat-pill'>" + (pObj.cat || "Atraksion") + "</span>" +
+                "</div>" +
+                "<div class='row-flex'>" +
+                  "<button class='icon-btn " + (pObj.visited ? "active-vis" : "") + "' title='Vizituar' onclick='togglePlaceProp(" + obj.idx + ",\"visited\")'>✓</button>" +
+                  "<button class='icon-btn " + (pObj.fav ? "active-fav" : "") + "' title='Preferuar' onclick='togglePlaceProp(" + obj.idx + ",\"fav\")'>♡</button>" +
+                "</div>" +
+              "</div>" +
+            "</div>";
+        }
+      }
+
+      if (!hasAny) {
+        listEl.innerHTML = "<div class='atlas-card' style='color:#94a3b8;'>Nuk u gjet asnjë vend me këtë filtër. Provo të ndryshosh qytetin ose llojin e vendit.</div>";
+      }
+    }
+
+    renderFarmacia();
+    renderAgjenda();
+    renderKursimet();
+    renderTravel();
+  </script>
+</body>
+</html>
